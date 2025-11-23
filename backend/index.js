@@ -1,17 +1,10 @@
-import express from "express";
 import dotenv from "dotenv";
+import app from "./src/app.js";
 
-const app = express();
 dotenv.config();
 
-app.use(express.json());
-const PORT = 5000;
-
-app.get("/", (req, res) => {
-    console.log("GET / - Server is running");
-    res.send("Server is running");
-});
+const PORT = process.env.PORT ? Number(process.env.PORT) : 5000;
 
 app.listen(PORT, () => {
-    console.log("Server started on port:", PORT);
+  console.log(`StockMaster backend listening on port ${PORT}`);
 });
